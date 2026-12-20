@@ -1,0 +1,79 @@
+:root {
+  color-scheme: dark;
+  background: #030d20;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#030d20, #0a2540 54%, #07182f);
+}
+#fir-winter-nocturne {
+  width: 100%;
+  max-width: max(640px, calc(202vh - 168px));
+  max-width: max(640px, calc(202svh - 168px));
+  min-width: 0;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.viz-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(6px, 1.8vw, 16px);
+  align-items: center;
+  padding: 10px 6px max(12px, env(safe-area-inset-bottom));
+}
+.btn {
+  appearance: none;
+  font: inherit;
+  font-size: clamp(13px, 3.7vw, 15px);
+  line-height: 1.25;
+  min-height: 44px;
+  cursor: pointer;
+  color: #ffedc7;
+  padding: 10px clamp(10px, 3.2vw, 24px);
+  border: 1px solid #e6ce9259;
+  border-radius: 999px;
+  background-color: #122d47;
+  touch-action: manipulation;
+}
+.btn-primary {
+  color: #37240a;
+  background: linear-gradient(#ffebbc, #edbc65);
+  border-color: #f9d68c;
+}
+.btn:hover { filter: brightness(1.13); }
+.btn:active { filter: brightness(.92); }
+.btn:focus-visible { outline: 2px solid #fff4d1; outline-offset: 3px; }
+.sr-only {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+noscript { display: block; text-align: center; padding: 20px; }
+
+#fir-winter-nocturne [data-again][hidden]{display:none!important}
+.btn:disabled { cursor:wait;opacity:.85 }
+.btn[data-music][data-waiting="true"] { animation:music-wait 1.8s ease-in-out infinite; }
+@keyframes music-wait {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(237, 188, 101, 0); }
+  50% { box-shadow: 0 0 0 6px rgba(237, 188, 101, .22); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn[data-music][data-waiting="true"] { animation: none; }
+}
